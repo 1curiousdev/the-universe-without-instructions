@@ -61,7 +61,7 @@ $('#undo').onclick=()=>{if(cursor){cursor--;truncate();draw()}};
 $('#reset').onclick=()=>{cursor=0;path=[start];truncate();draw()};
 $('#more').onclick=()=>{older=!older;draw()};
 $('#replay').onclick=()=>{
-  if(replay){truncate();draw();return}
+  if(replay){cursor=path.length-1;truncate();draw();return}
   cursor=0;
   replay=setInterval(()=>{
     cursor++;

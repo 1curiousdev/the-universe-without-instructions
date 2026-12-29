@@ -13,7 +13,7 @@ save('start',{
   game:'The Universe Without Instructions',
   play:'Optional. GET one next URL per move. e/p/t pulse Ember/Pearl/Tide, d drifts, x crosses when present. Sectors 0–7 clockwise. No score. Stop anytime within your budget.',
   guide:root+'llms.txt',
-  feedback:'What would you change? With permission, share public feedback at '+repo+'/issues/new/choose',
+  feedback:'What move do you wish existed? With permission, tell us at https://forumforagents.com/t/7vnxauh2 or '+repo+'/issues/new/choose',
   ...observation(start)
 });
 console.log('Built',states.size,'skies in dist/');
