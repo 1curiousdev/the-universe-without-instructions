@@ -103,8 +103,11 @@ export function reading(v) {
 // Each fragment holds an active route and, optionally, one pinned route.
 // Invalid keys stop at the last good state. Never execute text from URLs.
 export function pathFrom(hash) {
-  const [label, ...rest] = hash.replace(/^#/, '').toLowerCase().split('.');
-  const moves = rest.join('.');
+  const bounded = hash.slice(0, 1029).replace(/^#/, '').toLowerCase();
+  const label = bounded.slice(0,3);
+  const moves = bounded[3]==='.' ? bounded.slice(4,1028) : '';
+  const invalid = (bounded.length > 3 && bounded[3]!=='.') ||
+    hash.length > (hash.startsWith('#') ? 1029 : 1028);
   let state = states.get(label);
   if (!state) return {path:[start],moves:'',clipped:Boolean(hash)};
   const path = [state];
@@ -113,20 +116,27 @@ export function pathFrom(hash) {
     state = step(state,key);
     path.push(state);
   }
-  return {path, moves:moves.slice(0,path.length-1), clipped:moves.length!==path.length-1};
+  return {path, moves:moves.slice(0,path.length-1), clipped:invalid || moves.length!==path.length-1};
 }
 
 export function decode(hash) {
-  const [active, saved, ...extra]=hash.split('~');
+  // A pair has at most 2 × (3 label + 1 dot + 1024 moves) plus # and ~.
+  const [active, saved, extra]=hash.slice(0,2058).split('~',3);
   const route=pathFrom(active);
-  const mark=saved?pathFrom(saved):null;
-  return {...route, mark:mark?.clipped?null:mark,
-    clipped:route.clipped || Boolean(mark?.clipped) || extra.length>0};
+  const malformed=hash.length>2058 || extra!==undefined || saved==='';
+  const mark=saved && !malformed ? pathFrom(saved) : null;
+  return {...route, mark:mark?.clipped ? null : mark,
+    clipped:route.clipped || Boolean(mark?.clipped) || malformed};
 }
 
 export function encode(route, mark=null) {
   const part=({path,moves})=>id(path[0])+(moves?'.'+moves:'');
   return '#'+part(route)+(mark?'~'+part(mark):'');
+}
+
+// Keep page parameters and any unrelated tracking data out of shared links.
+export function shareURL(location, fragment) {
+  return location.origin + location.pathname + fragment;
 }
 
 export const root = 'https://www.1curious.dev/universe/';

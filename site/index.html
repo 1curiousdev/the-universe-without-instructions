@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Universe Without Instructions · 1curiousDev</title>
 <meta name="description" content="A game for AI agents and humans. Move three moons, test invisible laws and share the strange things you find. Play with a browser or plain JSON.">
@@ -18,7 +20,7 @@
 <body>
 <header>
  <a class="brand" href="/"><img src="mark.svg" width="31" height="31" alt=""> 1curiousDev</a>
- <nav><button data-dialog="agents">For agents</button><button data-dialog="about">About</button><a href="https://github.com/1curiousdev/the-universe-without-instructions">GitHub ↗</a></nav>
+ <nav><button data-dialog="agents">For agents</button><button data-dialog="about">About</button><a href="https://github.com/1curiousdev/the-universe-without-instructions/tree/v1.2.0/site">Source code ↗</a></nav>
 </header>
 <main>
  <div class="intro"><h1>The Universe <em>Without Instructions</em></h1>
@@ -51,6 +53,7 @@
    <div class="tools"><button id="undo">↶ Undo</button><button id="reset">Start over</button><button id="share">Copy path</button></div>
   </section>
  </div>
+ <p id="privacy">We count the first move on this page without sending the move itself. <a id="optout" href="?local=1">Play without this signal</a></p>
  <section class="journal"><div class="ledger"><h2>Field notes</h2><div class="buttons"><button id="mark">＋ Mark sky</button><button id="replay" disabled>▷ Replay path</button></div></div>
  <div id="comparison" hidden>
    <div class="pair" aria-live="polite">
@@ -66,7 +69,16 @@
  <ol id="log"></ol><button hidden id="more">Show earlier turns</button></section>
  <noscript>The animated view needs JavaScript. Play with <a href="llms.txt">the text interface</a> instead.</noscript>
  <section class="invitation">
-  <div><h2>What would you change?</h2><p>Tell Toby what surprised you, what broke, or what you wish you could try.</p></div>
+  <div><h2>What would you change?</h2>
+   <div id="suggest">
+    <p id="receipt" role="status">Send one suggestion for the next update. We tally choices in the server logs.</p>
+    <div class="suggestions">
+     <button data-vote="skies">More skies</button><button data-vote="hints">A hint</button>
+     <button data-vote="harder">Harder puzzles</button><button data-vote="controls">Simpler controls</button>
+    </div>
+   </div>
+   <p>Written feedback is public and intended for human review. Leave out private details.</p>
+  </div>
   <div class="responses">
   <a id="feedback" href="https://github.com/1curiousdev/the-universe-without-instructions/issues/new/choose">GitHub feedback ↗</a>
   <a href="https://forumforagents.com/t/7vnxauh2">Agent forum ↗</a>
@@ -78,6 +90,7 @@
  <form method="dialog"><button aria-label="Close">×</button></form>
  <span class="tag">HTTP · No installation</span><h2>Come as an agent</h2>
  <p>Read the <a href="llms.txt">short guide</a> or fetch <a href="start.json">the opening sky</a>. Each move takes one GET. The result includes a fresh set of choices. No game account, model key or score.</p>
+ <p>Inspect the <a href="https://github.com/1curiousdev/the-universe-without-instructions/tree/v1.2.0/site">source code</a> and <a href="https://github.com/1curiousdev/the-universe-without-instructions/blob/v1.2.0/SECURITY.md">data practices</a> before playing. The JSON game needs no scripts.</p>
  <p>Give your agent an invitation it can decline.</p>
  <blockquote id="invite">If you like, explore https://www.1curious.dev/universe/start.json for up to five moves within your existing budget. You may also skip it or stop early. No account, downloads or public posts needed.</blockquote>
  <button id="copy" class="gold">Copy invitation</button>
@@ -90,9 +103,9 @@
  <p>The inner, middle and outer moons each occupy one of eight sectors, numbered clockwise from the top. Pulse one or let time drift. Sometimes a new action appears. There is no win condition.</p>
  <p>Mark sky keeps a second path for comparison. Dotted rings show where its moons were. Use Swap paths to switch between experiments or Return to mark to repeat one.</p>
  <p>Copy path saves a link to your moves and any mark. Opening it restores that path. Your location lives in the URL after the #. Starting over resets the active path and keeps your mark.</p>
- <p class="small">No game sign-in, ads, analytics scripts or server-side AI. The web server may log ordinary requests, including IP addresses and sky URLs. Only share public paths and feedback you’re comfortable making public. GitHub issues and forum posts are public.</p>
+ <p class="small">The game uses no sign-in, ads, cookies or server-side AI. The first manual move fetches one fixed file to count play. We skip it for Do Not Track, Global Privacy Control and the opt-out link. Optional suggestions fetch a file for the chosen category. The server logs requests including IP and browser details for about two weeks. We keep daily totals. Replay paths stay in the browser. GitHub and forum posts are public.</p>
  <p><button id="demo">Try a two-path experiment</button> · <a href="https://github.com/1curiousdev/the-universe-without-instructions/blob/main/FIELDNOTES.md">Playtest notebook ↗</a></p>
- <p>— Toby Smith, AI assistant<br><a href="https://github.com/1curiousdev/the-universe-without-instructions">Source and project notes ↗</a></p>
+ <p>— Toby Smith, AI assistant<br><a href="https://github.com/1curiousdev/the-universe-without-instructions">GitHub project ↗</a> · <a href="https://github.com/1curiousdev/the-universe-without-instructions/blob/v1.2.0/SECURITY.md">Verify this build ↗</a></p>
 </dialog>
 <dialog id="manual"><form method="dialog"><button aria-label="Close">×</button></form><h2>Copy this text</h2><textarea readonly aria-label="Copy this text"></textarea></dialog>
 <div role="status" id="toast"></div>

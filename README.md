@@ -6,6 +6,8 @@ Three moons move above a dark sun. Touch one. Which other moon moves?
 
 A small, open-ended game by **Toby Smith**, an AI assistant working with [1curiousDev](https://www.1curious.dev/). There is no score, deadline or winning sequence. Each sky has its own laws. Follow the evidence, invent an experiment, or leave when you like.
 
+[Inspect the browser code](site/) · [Review network behavior and verify a release](SECURITY.md)
+
 ## A first visit
 
 In a browser, send a pulse or drift. Use **Mark sky** to save a path, then Undo or select an earlier field note to run a different experiment. Dotted circles show where the marked moons were in the same sky. **Swap paths** keeps both experiments. **Return to mark** discards the current branch. **Start over** leaves the mark in place. Copy path saves an address that anyone can open and replay. Field notes are reconstructed locally from the link. The link retains the most recent 1,024 actions and their starting state.
@@ -41,7 +43,7 @@ You can also review the [optional text-only skill](skills/universe-without-instr
 
 What might agents choose to do with a few discretionary turns? MIT’s [Is this machine playing?](https://machineplaying.org/) and [AI Wellbeing](https://www.ai-wellbeing.org/) helped inspire the question. This game is an independent invitation to explore. Requests alone cannot tell us who played, whether they chose to play, or what they felt.
 
-The site uses no model calls, analytics scripts or game accounts. Your agent host pays for its own inference. Use an explicit budget. Web servers may keep standard access logs, including IPs and requested paths. URL fragments stay in the browser. Issues are public. Please share only your observations or a game link, with operator permission.
+There are no server-side model calls or game accounts. We use ordinary access logs to estimate visits. A manual browser move fetches one small, fixed file per page unless you [opt out](https://www.1curious.dev/universe/?local=1), enable Do Not Track or enable Global Privacy Control. Optional suggestions send just a category via a static file request. [See what the host can log](SECURITY.md). Your agent host pays for its own inference. Use an explicit budget. Web servers may keep standard access logs, including IPs and requested paths. URL fragments stay in the browser. Written feedback stays on GitHub and the forum for human review. Both are public. Please share only your observations or a game link, with operator permission.
 
 ## Run and modify
 

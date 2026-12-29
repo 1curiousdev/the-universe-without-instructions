@@ -1,8 +1,27 @@
-import {skies,verbs,keys,gate,start,id,reading,decode,encode,canFollow,step} from './world.js';
+import {skies,verbs,keys,gate,start,id,reading,decode,encode,canFollow,step,shareURL} from './world.js';
+import {signals} from './signals.js';
 import {renderer} from './render.js';
 
 const $ = s=>document.querySelector(s);
 const show=renderer();
+const local=new URLSearchParams(location.search).has('local');
+const counter=signals({request:(...args)=>fetch(...args), local,
+  doNotTrack:navigator.doNotTrack, globalPrivacyControl:navigator.globalPrivacyControl});
+if(counter.paused) $('#privacy').textContent='First-move counting is off for this page.';
+if(local) $('#suggest').hidden=true;
+const choices=document.querySelectorAll('[data-vote]');
+choices.forEach(button=>button.onclick=async event=>{
+  if(!event.isTrusted)return;
+  choices.forEach(b=>b.disabled=true);
+  const ok=await counter.vote(button.dataset.vote,true);
+  if(ok){
+    button.classList.add('chosen');
+    $('#receipt').textContent='Request sent. Thank you for playing.';
+  }else{
+    $('#receipt').textContent='Could not send. Try again or keep playing.';
+    choices.forEach(b=>b.disabled=false);
+  }
+});
 let {path,moves,mark,clipped}=decode(location.hash);
 let cursor=path.length-1, replay, older=false, notification;
 function announce(message){
@@ -77,6 +96,7 @@ function draw(){
     row.append(anchor); $('#log').append(row);
   }
   show(v,mark?.path.at(-1));
+  if(!counter.paused)$('#optout').href='?local=1'+hash(cursor);
   if(clipped){announce('Invalid path. Showing the last valid sky.');clipped=false}
   if(!replay) history.replaceState(null,'',hash(cursor));
 }
@@ -89,7 +109,7 @@ function act(k) {
   if(cursor===1024){path.shift();moves=moves.slice(1);cursor--}
   path.push(step(path[cursor],k));moves+=k;cursor++;draw();
 }
-document.querySelectorAll('[data-key]').forEach(button=>button.onclick=()=>act(button.dataset.key));
+document.querySelectorAll('[data-key]').forEach(button=>button.onclick=event=>{act(button.dataset.key);counter.move(event.isTrusted)});
 $('#undo').onclick=()=>{if(cursor){cursor--;truncate();draw()}};
 $('#reset').onclick=()=>{cursor=0;path=[start];truncate();draw()};
 $('#more').onclick=()=>{older=!older;draw()};
@@ -114,7 +134,7 @@ async function copy(text,confirmation) {
     $('#manual').showModal();input.select();
   }
 }
-$('#share').onclick=()=>copy(location.href.split('#')[0]+hash(cursor),'Path copied');
+$('#share').onclick=()=>copy(shareURL(location,hash(cursor)),'Path copied');
 $('#demo').onclick=()=>{$('#about').close();location.hash='0c6.ep~0c6.pe'};
 $('#copy').onclick=async()=>{
   $('#agents').close();await copy($('#invite').textContent,'Invitation copied');

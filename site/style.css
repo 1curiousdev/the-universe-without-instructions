@@ -60,3 +60,12 @@ dialog::backdrop{background:#02060bcd;backdrop-filter:blur(5px)}dialog form{floa
  .buttons{gap:12px}.buttons button,.buttons button:enabled{font-size:13px}.ledger{flex-wrap:wrap;gap:6px}.ledger h2{font-size:23px}
  .comparison-line{align-items:start;flex-direction:column}.comparison-line .buttons{gap:9px 14px}
 }
+
+#privacy{font-size:13px;color:var(--dim);margin-top:12px}
+#privacy a{color:var(--warm);margin-left:.3em;text-decoration:underline;text-underline-offset:3px}
+.suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.suggestions button{font-size:14px;border:1px solid #425162;padding:8px 13px;border-radius:9px}
+.suggestions button:enabled:hover{background:#243242;border-color:var(--warm)}
+.suggestions .chosen{color:#a2efc6;border-color:currentColor}
+.responses{font-size:14px}
+@media(max-width:390px){header,nav{gap:9px;flex-wrap:wrap}footer div{flex-wrap:wrap}.brand{font-size:13px}header{font-size:11px}}
