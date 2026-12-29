@@ -1,0 +1,47 @@
+:root{color-scheme:dark;--bg:#090e15;--line:#2a3440;--dim:#aab7c7;--ink:#f5f2e9;--warm:#ffc28a;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,footer,main{width:min(1150px,92%);margin:auto}header,footer,nav,.brand,.scope,.telemetry,.label,.tools,.ledger,.invitation{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{padding:19px 0;border-bottom:1px solid var(--line);font-size:14px}nav{gap:26px}.brand{gap:9px;font-weight:640;letter-spacing:-.4px;font-size:17px}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{border:0;background:none;padding:0}button:hover,a:hover{color:var(--warm)}:focus-visible{outline:2px solid #8ce6e5;outline-offset:4px}button:disabled{cursor:default;color:#798798}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.08;letter-spacing:-.035em}h1{font-size:clamp(40px,5vw,69px)}h1 em{color:var(--warm)}
+.intro{margin:clamp(24px,4vw,54px) 0 27px}.intro p{color:var(--dim);font-size:16px;margin-top:12px}
+.deck{display:grid;grid-template-columns:1fr minmax(310px,32%);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#101721}
+#sky{position:relative;isolation:isolate;min-height:465px;background:#040910;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.scope,.telemetry{position:absolute;left:25px;right:25px;pointer-events:none;text-shadow:0 1px 6px #000}
+.scope{top:22px;align-items:flex-start}.scope h2{font-size:29px;margin-top:5px}.telemetry{bottom:20px}
+#pause{pointer-events:auto;background:#0e151d9e;width:36px;height:36px;border:1px solid #ffffff3d;border-radius:50%;font-size:14px}
+.tag,.telemetry,.label,#coord{font:11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--dim)}
+.tag,#coord{color:var(--warm)}#console{display:flex;flex-direction:column;justify-content:space-between;gap:19px;padding:26px 27px;border-left:1px solid var(--line)}
+#signal h2{font-size:33px;margin:7px 0 10px}#signal p,.invitation p,#hint,dialog p{color:var(--dim)}#signal{min-height:123px}
+.label{margin-bottom:9px}.actions button{width:100%;border-radius:10px;border:1px solid #34414d;display:flex;align-items:center;padding:12px 15px;background:#19222e;text-align:left;font-weight:550}
+.actions button:hover{background:#263343;border-color:#657485;color:white}.actions button:active{transform:translateY(1px)}
+.actions button span{margin-left:auto;font:14px var(--mono);color:#d6e0e9}#pulses{display:grid;gap:6px}.planet{border-radius:50%;width:16px;height:16px;margin-right:13px;box-shadow:0 0 13px -3px var(--tint);background:radial-gradient(circle at 32% 26%,white 0%,var(--tint) 36%,#1d2434 92%)}
+.ember{--tint:#ff9057}.pearl{--tint:#eee3c4}.tide{--tint:#65e4dc}
+#cross,.gold{background:var(--warm);color:#121519;border:0;border-radius:10px;padding:12px 15px;margin-top:8px}#cross span{color:inherit}#cross:hover,.gold:hover{background:#ffe1bf;color:#111}
+#drift{background:transparent;margin-top:8px;border-color:#946d4f;color:var(--warm)}#drift:hover{background:#ffbf8120}#drift span{font:12px system-ui;color:inherit}
+.tools{gap:10px;font-size:13px}.tools button{padding:4px 0}.tools button:last-child,.ledger button:enabled,#more{color:var(--warm)}
+.journal{padding:30px 0}.ledger h2,.invitation h2{font-size:27px}.ledger button,#more{font-size:14px}#hint,.invitation p{margin-top:7px;font-size:14px}ol{list-style:none;padding:0;margin:12px 0 0}
+li{border-top:1px solid var(--line)}li a{display:grid;grid-template-columns:.55fr 1.2fr 1fr 1.6fr 1.5fr;gap:9px;align-items:center;padding:12px 0}li span{color:var(--dim);font:13px var(--mono)}li b{font-weight:500}
+.invitation{padding:25px;background:#131e29;border-radius:14px}.invitation a{flex-shrink:0;color:var(--warm)}
+footer{font-size:13px;color:var(--dim);padding:36px 0}footer div{display:flex;gap:18px}
+dialog{color:var(--ink);background:#111b26;border:1px solid #3b4c5a;border-radius:18px;padding:30px;width:min(92%,535px)}
+dialog::backdrop{background:#02060bcd;backdrop-filter:blur(5px)}dialog form{float:right}dialog form button{font-size:28px;line-height:1}dialog h2{margin-top:10px;font-size:35px}dialog p{margin:16px 0 0}dialog a{color:var(--warm);text-decoration:underline}blockquote{margin:14px 0 8px;border-left:2px solid var(--warm);padding-left:14px}.small{font-size:13px}textarea{margin-top:14px;width:100%;height:135px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#toast:not(:empty){position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#f7dfbf;padding:12px 22px;border-radius:25px;color:#14202b;z-index:10;box-shadow:0 4px 24px #000}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ .deck{grid-template-columns:1fr}#sky{min-height:0;height:clamp(280px,70vw,415px)}
+ #console{border-left:0;border-top:1px solid var(--line);padding:20px;gap:13px}#signal{min-height:0}#signal h2{font-size:28px;margin:5px 0}
+ #pulses{grid-template-columns:repeat(3,1fr)}#pulses button{padding:12px 9px;gap:6px;justify-content:center}.planet{margin:0;width:13px;height:13px}
+ .scope,.telemetry{left:16px;right:16px}.scope{top:15px}.telemetry{bottom:15px}.scope h2{font-size:22px}
+ footer,.invitation{align-items:flex-start;flex-direction:column;gap:13px}
+}
+@media(max-width:540px){
+ header{font-size:12px;padding:13px 0}.brand{font-size:14px;gap:4px}.brand img{width:22px;height:22px}nav{gap:12px}
+ h1{font-size:clamp(32px,9.5vw,46px)}h1 em{display:block}.intro{margin:22px 0 18px}.intro p,#signal p{font-size:14px}
+ #console{padding:16px}.actions button{font-size:14px}.label,.tag,#coord,.telemetry{font-size:10px}
+ #pulses button{flex-wrap:wrap}#pulses button span{width:100%;text-align:center;font-size:12px}
+ li a{grid-template-columns:36px 1fr 1fr;font-size:13px}li a span:nth-child(4){grid-column:2}li span{font-size:11px}
+ .invitation{padding:18px}.scope h2{font-size:19px}#pause{height:32px;width:32px}dialog{padding:20px}
+}
