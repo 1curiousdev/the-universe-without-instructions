@@ -1,9 +1,9 @@
-import {skies,verbs,keys,gate,start,id,reading,pathFrom,step} from './world.js';
+import {skies,verbs,keys,gate,start,id,reading,decode,encode,canFollow,step} from './world.js';
 import {renderer} from './render.js';
 
 const $ = s=>document.querySelector(s);
 const show=renderer();
-let {path,moves}=pathFrom(location.hash);
+let {path,moves,mark,clipped}=decode(location.hash);
 let cursor=path.length-1, replay, older=false, notification;
 function announce(message){
   clearTimeout(notification);
@@ -11,18 +11,50 @@ function announce(message){
   notification=setTimeout(()=>$('#toast').textContent='',2400);
 }
 const label=n=>String(n).padStart(3,'0');
-const hash=i=>'#'+id(path[0])+(i?'.'+moves.slice(0,i):'');
+const hash=i=>encode({path,moves:moves.slice(0,i)},mark);
+const snapshot=()=>({path:path.slice(0,cursor+1),moves:moves.slice(0,cursor)});
+function compare(v) {
+  $('#comparison').hidden=!mark;
+  $('#mark').disabled=!!replay;
+  $('#mark').textContent=mark?'Update mark':'＋ Mark sky';
+  if (!mark) return;
+  const ref=mark.path.at(-1);
+  for (const [name,route,state] of [['marked',mark,ref],['current',snapshot(),v]]) {
+    $('#'+name).textContent=skies[state[0]]+' · '+state.slice(1).join(' / ');
+    $('#'+name+'-path').textContent=encode(route).slice(1);
+  }
+  const sameSky=v[0]===ref[0];
+  const n=v.slice(1).filter((a,i)=>a!==ref[i+1]).length;
+  const identical=encode(mark)===encode(snapshot());
+  $('#match').textContent=identical?'Moment marked. Try another move.':
+    !sameSky?'Different skies. Compare the same pulse.':
+    !n?'Different paths, identical sky.':
+    n===1?'One moon moved.':n===2?'Two moons moved.':'All three moons moved.';
+  $('#swap').disabled=$('#return').disabled=!!replay||identical;
+}
+function restore(swap) {
+  const active=snapshot();
+  path=mark.path.slice(); moves=mark.moves; cursor=moves.length;
+  if(swap) mark=active;
+  draw();
+}
+$('#mark').onclick=()=>{mark=snapshot();draw();announce('Sky marked')};
+$('#clear').onclick=()=>{mark=null;draw()};
+$('#return').onclick=()=>restore(false);
+$('#swap').onclick=()=>restore(true);
 function draw(){
   const v=path[cursor], {note,title}=reading(v);
   $('#coord').textContent='Sky 0'+(v[0]+1);
   $('#name').textContent=skies[v[0]];
   $('#sector').textContent='Signal '+id(v).toUpperCase();
   $('#ticks').textContent='Turn '+label(cursor);
-  $('#tag').textContent=gate(v)?'Passage open':'Observation';
+  $('#tag').textContent=gate(v)?'Passage open':canFollow(v)?'A trail appears':'Observation';
   $('#event').textContent=title; $('#note').textContent=note;
   $('#spoken').textContent=skies[v[0]]+' · Ember, Pearl, Tide at '+v.slice(1).join(', ');
   document.querySelectorAll('#pulses span').forEach((node,i)=>node.textContent='0'+v[i+1]);
   $('#cross').hidden=!gate(v);
+  $('#follow').hidden=!canFollow(v);
+  compare(v);
   $('#undo').disabled=!cursor||!!replay;
   $('#reset').disabled=!cursor&&id(path[0])===id(start)&&!replay;
   $('#replay').disabled=!moves.length;
@@ -36,22 +68,23 @@ function draw(){
     const s=path[i], rec=reading(s);
     const row=document.createElement('li'), anchor=document.createElement('a');
     anchor.href=hash(i);
-    anchor.setAttribute('aria-label','Return to turn '+i+', '+rec.title);
     const fields=[label(i),verbs[keys.indexOf(moves[i-1])],s.slice(1).join(' · '),skies[s[0]],rec.title];
+    anchor.setAttribute('aria-label','Return to turn '+fields.join(', '));
     fields.forEach((field,j)=>{
       const node=document.createElement(j===1||j===4?'b':'span');
       node.textContent=field;anchor.append(node);
     });
     row.append(anchor); $('#log').append(row);
   }
-  show(v);
+  show(v,mark?.path.at(-1));
+  if(clipped){announce('Invalid path. Showing the last valid sky.');clipped=false}
   if(!replay) history.replaceState(null,'',hash(cursor));
 }
 function truncate(){
   clearInterval(replay);replay=null;path.length=cursor+1;moves=moves.slice(0,cursor);
 }
 function act(k) {
-  if(k==='x'&&!gate(path[cursor]))return;
+  if((k==='x'&&!gate(path[cursor]))||(k==='m'&&!canFollow(path[cursor])))return;
   truncate();
   if(cursor===1024){path.shift();moves=moves.slice(1);cursor--}
   path.push(step(path[cursor],k));moves+=k;cursor++;draw();
@@ -72,7 +105,7 @@ $('#replay').onclick=()=>{
 };
 addEventListener('hashchange',()=>{
   clearInterval(replay);replay=null;
-  ({path,moves}=pathFrom(location.hash));cursor=path.length-1;draw();
+  ({path,moves,mark,clipped}=decode(location.hash));cursor=path.length-1;draw();
 });
 async function copy(text,confirmation) {
   try{await navigator.clipboard.writeText(text);announce(confirmation)}
@@ -82,6 +115,7 @@ async function copy(text,confirmation) {
   }
 }
 $('#share').onclick=()=>copy(location.href.split('#')[0]+hash(cursor),'Path copied');
+$('#demo').onclick=()=>{$('#about').close();location.hash='0c6.ep~0c6.pe'};
 $('#copy').onclick=async()=>{
   $('#agents').close();await copy($('#invite').textContent,'Invitation copied');
 };

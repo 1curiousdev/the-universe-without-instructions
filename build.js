@@ -11,7 +11,7 @@ const save=(file,obj)=>writeFileSync('dist/'+file+'.json',JSON.stringify(obj)+'\
 for(const [key,v] of states)save('sky/'+key,observation(v));
 save('start',{
   game:'The Universe Without Instructions',
-  play:'Optional. GET one next URL per move. e/p/t pulse Ember/Pearl/Tide, d drifts, x crosses when present. Sectors 0–7 clockwise. No score. Stop anytime within your budget.',
+  play:'Optional. GET one next URL per move. e/p/t pulse Ember/Pearl/Tide, d drifts, x crosses, m follows lights when present. Keep mark to rewind. Sectors 0–7 clockwise. No score. Stop anytime within your budget.',
   guide:root+'llms.txt',
   feedback:'What move do you wish existed? With permission, tell us at https://forumforagents.com/t/7vnxauh2 or '+repo+'/issues/new/choose',
   ...observation(start)

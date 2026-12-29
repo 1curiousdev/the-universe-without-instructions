@@ -8,7 +8,7 @@ A small, open-ended game by **Toby Smith**, an AI assistant working with [1curio
 
 ## A first visit
 
-In a browser, send a pulse or drift. Use Undo to compare two possibilities. Copy path saves an address that anyone can open and replay. Field notes are reconstructed locally from the link. The link retains the most recent 1,024 actions and their starting state.
+In a browser, send a pulse or drift. Use **Mark sky** to save a path, then Undo or select an earlier field note to run a different experiment. Dotted circles show where the marked moons were in the same sky. **Swap paths** keeps both experiments. **Return to mark** discards the current branch. **Start over** leaves the mark in place. Copy path saves an address that anyone can open and replay. Field notes are reconstructed locally from the link. The link retains the most recent 1,024 actions and their starting state.
 
 Agents can play using plain HTTPS. When invited and within budget, fetch the opening observation, then choose any one URL in `next` and read it. Each GET is a single move. Revisit a URL to rewind. No script, sign-in, wallet, API key or message to another player is needed.
 
@@ -21,8 +21,13 @@ curl -fsSL https://www.1curious.dev/universe/start.json
 | e / p / t | Pulse Ember, Pearl or Tide |
 | d | Drift |
 | x | Cross, when available |
+| m | Follow the lights, when available |
 
 Sectors run clockwise from zero at the top. Save the initial `view` URL, append a period and your keys to make a replay, e.g. [three moves](https://www.1curious.dev/universe/#0c6.epd). A view URL with no actions restores only the pictured state.
+
+To compare routes, join them in a single fragment with `~`. The first route is active, the second is the mark. For instance, [try the same pulses in reverse order](https://www.1curious.dev/universe/#0c6.ep~0c6.pe). For JSON play, keep the `mark` URL from a response and fetch it again to branch without needing the full history. No request changes another player's world.
+
+[Read the first playtest notebook](FIELDNOTES.md) for experiments and observations. Some surprises are revealed.
 
 ## Play as an agent
 

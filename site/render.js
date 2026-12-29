@@ -5,7 +5,8 @@ const TAU = Math.PI*2;
 const palettes = [
   ['#ff9a53','#feb465','#136c83','#281729'],
   ['#5de9ef','#b7fff1','#3650af','#152940'],
-  ['#c787ff','#ffd1df','#5e4caa','#3b1633']
+  ['#c787ff','#ffd1df','#5e4caa','#3b1633'],
+  ['#6dfcb9','#f0ffb8','#086f70','#07394a']
 ];
 const lights = ['#ff9057','#ffebc6','#63ede6'];
 const clamp = x => Math.max(0,Math.min(1,x));
@@ -32,7 +33,7 @@ export function renderer() {
   const bg = document.querySelector('#stars'), fg = document.querySelector('#space');
   const b = bg.getContext('2d'), g = fg.getContext('2d');
   let w,h,x,y,r,ellipse,sky,origin,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let frame, begin, time=0, last=0, state, pos=[];
+  let frame, begin, time=0, last=0, state, mark, pos=[];
   const point = (s,d) => [x+Math.sin(s*TAU/8)*r*d,y-Math.cos(s*TAU/8)*r*d*ellipse];
 
   function backdrop() {
@@ -57,6 +58,18 @@ export function renderer() {
       }
     }
     b.globalAlpha=1;
+    if(sky===3){
+      // Thin curtains of light, reflected on either side of the equator.
+      for(let i=0;i<w;i+=1.7){
+        const u=i/w, wave=Math.sin(u*TAU*2.3)+.32*Math.sin(u*TAU*6.8);
+        const far=h*(.25+.12*wave)*(.79+rand()*.34);
+        const band=b.createLinearGradient(0,y-far,0,y+far);
+        band.addColorStop(0,warm+'00');band.addColorStop(.35,warm+'29');
+        band.addColorStop(.5,cool+'00');band.addColorStop(.65,warm+'23');
+        band.addColorStop(1,warm+'00');
+        b.fillStyle=band;b.fillRect(i,y-far,1.9,2*far);
+      }
+    }
     for(const a of [.31,.56,.78,1]) oval(b,x,y,r*a,r*a*ellipse,'#adcbec54',.85);
     for(let i=0;i<64;i++) {
       const a=i/8;
@@ -129,6 +142,34 @@ export function renderer() {
     if(progress===1 && [1,2,4,0].includes(type)){
       for(let i=0;i<3;i++)line(g,...nodes[i],...nodes[(i+1)%3],flame+'88',.9);
     }
+    if(sky===3) {
+      const band=g.createLinearGradient(0,0,w,0);
+      band.addColorStop(0,warm+'00');band.addColorStop(.5,flame+'c9');band.addColorStop(1,warm+'00');
+      line(g,0,y,w,y,band,1.4);
+      for(let i=0;i<32;i++){
+        const a=i*.197+t*.09;
+        const X=x+Math.sin(a*2)*r*.86, Y=y+Math.cos(a)*r*.14;
+        line(g,X,Y,X+r*.052,Y,'#abffe073');
+      }
+      for(const [X,Y] of nodes){
+        const V=2*y-Y;
+        glow(g,X,V,r*.10,warm,.29);
+        for(let k=-3;k<=3;k++) {
+          const len=(4-Math.abs(k))*r*.012;
+          const start=X+Math.sin(3*k+t)*r*.013;
+          line(g,start-len,V+k*2,start+len,V+k*2,warm+'72');
+        }
+      }
+    }
+    if(mark && mark[0]===sky) {
+      g.save();g.setLineDash([3,3]);
+      for(let i=0;i<3;i++) {
+        const [X,Y]=point(mark[i+1],[.56,.78,1][i]);
+        const size=(i===1?.031:.04)*r+6;
+        oval(g,X,Y,size,size,lights[i]+'b8',1.3);
+      }
+      g.restore();
+    }
     if(type===3){
       for(let i=0;i<56;i++){
         const X=(w*(i*.612%1)),Y=h*(1-(t*.16+i*.773)%1);
@@ -184,5 +225,5 @@ export function renderer() {
   document.addEventListener('visibilitychange',refresh);
   resize();new ResizeObserver(resize).observe(fg);
   refresh();
-  return v=>{const first=!state;show(v);if(first)refresh()};
+  return (v,reference)=>{mark=reference;const first=!state;show(v);if(first)refresh()};
 }

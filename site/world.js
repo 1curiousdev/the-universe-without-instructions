@@ -1,8 +1,8 @@
 // The physics is public. To discover it experimentally, use the sky links first.
-export const skies = ['Low Sun', 'Glass Sea', 'Afterlight'];
+export const skies = ['Low Sun', 'Glass Sea', 'Afterlight', 'Mirrorfall'];
 export const bodies = ['Ember', 'Pearl', 'Tide'];
-export const verbs = ['Pulse Ember', 'Pulse Pearl', 'Pulse Tide', 'Drift', 'Cross'];
-export const keys = 'eptdx';
+export const verbs = ['Pulse Ember', 'Pulse Pearl', 'Pulse Tide', 'Drift', 'Cross', 'Follow the lights'];
+export const keys = 'eptdxm';
 export const start = [0, 1, 3, 2];
 const mod = n => (n % 8 + 8) % 8;
 
@@ -17,25 +17,40 @@ const forces = [
 export function gate([s,a,b,c]) {
   if (s === 0) return a === b && b === c;
   if (s === 1) return a === c && mod(b-a) === 4;
+  if (s === 3) return mod(b-a) === 1 && mod(c-b) === 1;
   return mod(b-a) === 2 && mod(c-b) === 2;
+}
+
+export function canFollow(v) {
+  return v[0] !== 3 && reading(v).type === 3;
 }
 
 export function step(state, key) {
   const [s,a,b,c] = state;
   const i = keys.indexOf(key);
-  if (key === 'x' && gate(state)) return [(s+1)%3, mod(a+1), mod(b+4), mod(c-1)];
+  if (key === 'm' && canFollow(state)) return [3,a,b,c];
+  if (key === 'x' && gate(state)) return [s===3 ? 0 : (s+1)%3, mod(a+1), mod(b+4), mod(c-1)];
   if (key.length !== 1 || i < 0 || i > 3) throw new Error('Unavailable move');
+  if (s === 3) {
+    // Pulse is a reflection across the half-sector just beyond a moon.
+    // Its own inverse, but not interchangeable with a different reflection.
+    if (key === 'd') return [3,b,c,mod(a+1)];
+    const next = state.slice(), target = (i+1)%3 + 1;
+    next[target] = mod(2*state[i+1] + 1 - state[target]);
+    return next;
+  }
   return [s, ...forces[s][i].map((v,j) => mod(state[j+1]+v))];
 }
 
 // A short arbitrary label avoids giving away the results of moves in advance.
-// This is just a permutation of 0..1535. No secrets or user identifiers.
+// Preserve the 1,536 original links forever. Each new sky has its own prefix.
 export function id([s,a,b,c]) {
+  if (s===3) return 'm'+((a*64+b*8+c)*73 % 512).toString(36).padStart(2, '0');
   return ((s*512+a*64+b*8+c)*1063 % 1536).toString(36).padStart(3, '0');
 }
 
 export const states = new Map();
-for (let n = 0; n < 1536; n++) {
+for (let n = 0; n < skies.length*512; n++) {
   const v = [n>>9, n>>6&7, n>>3&7, n&7];
   states.set(id(v), v);
 }
@@ -62,6 +77,13 @@ const stories = [
     ['The migration', 'A flock of lights flees the dark side of the planet.'],
     ['A bent arrow', 'A broken staircase of light bends around the world.'],
     ['The long dusk', 'The dark side glows faintly. The last light still travels.']
+  ],[
+    ['A way through', 'Three steps, one sector apart. A sun you remember shines through the silver.'],
+    ['Split image', 'Two moons face each other across the dark. The mirror between them shivers.'],
+    ['Twin shadows', 'Two moons meet on one bearing. Their reflections are a single step apart.'],
+    ['A seam of light', 'The seam divides the sky. What goes through it twice comes back unchanged.'],
+    ['Nearly a stair', 'The steps match. The spaces between them are still too wide, or run backwards.'],
+    ['Mirrorfall', 'No moon moves when touched. Its neighbour does. Try the same pulse twice.']
   ]
 ];
 export function reading(v) {
@@ -69,6 +91,7 @@ export function reading(v) {
   const gaps = [mod(b-a), mod(c-b), mod(a-c)];
   let type = 5;
   if (gate(v)) type = 0;
+  else if (s===3 && gaps[0]===gaps[1] && gaps[0]!==0) type = 4;
   else if (gaps.includes(4)) type = 1;
   else if (gaps.includes(0)) type = 2;
   else if (mod(a+b+c) === 0) type = 3;
@@ -77,16 +100,33 @@ export function reading(v) {
   return {type, title, note};
 }
 
+// Each fragment holds an active route and, optionally, one pinned route.
+// Invalid keys stop at the last good state. Never execute text from URLs.
 export function pathFrom(hash) {
-  const [label, moves=''] = hash.replace(/^#/, '').split('.');
-  let state = states.get(label) || start;
+  const [label, ...rest] = hash.replace(/^#/, '').toLowerCase().split('.');
+  const moves = rest.join('.');
+  let state = states.get(label);
+  if (!state) return {path:[start],moves:'',clipped:Boolean(hash)};
   const path = [state];
   for (const key of moves.slice(0,1024)) {
-    if (!keys.includes(key) || (key === 'x' && !gate(state))) break;
+    if (!keys.includes(key) || (key==='x' && !gate(state)) || (key==='m' && !canFollow(state))) break;
     state = step(state,key);
     path.push(state);
   }
-  return {path, moves:moves.slice(0,path.length-1)};
+  return {path, moves:moves.slice(0,path.length-1), clipped:moves.length!==path.length-1};
+}
+
+export function decode(hash) {
+  const [active, saved, ...extra]=hash.split('~');
+  const route=pathFrom(active);
+  const mark=saved?pathFrom(saved):null;
+  return {...route, mark:mark?.clipped?null:mark,
+    clipped:route.clipped || Boolean(mark?.clipped) || extra.length>0};
+}
+
+export function encode(route, mark=null) {
+  const part=({path,moves})=>id(path[0])+(moves?'.'+moves:'');
+  return '#'+part(route)+(mark?'~'+part(mark):'');
 }
 
 export const root = 'https://www.1curious.dev/universe/';
@@ -96,12 +136,12 @@ export function observation(v) {
   const {title,note} = reading(v);
   const next = {};
   for (const k of keys) {
-    if (k === 'x' && !gate(v)) continue;
+    if ((k==='x' && !gate(v)) || (k==='m' && !canFollow(v))) continue;
     next[k] = root+'sky/'+id(step(v,k))+'.json';
   }
   return {
     sky:skies[s], sectors:Object.fromEntries(bodies.map((name,i)=>[name,positions[i]])),
     observation:title+' — '+note,
-    next, view:root+'#'+id(v)
+    next, mark:root+'sky/'+id(v)+'.json', view:root+'#'+id(v)
   };
 }

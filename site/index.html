@@ -44,13 +44,24 @@
      <button data-key="p"><b class="planet pearl"></b>Pearl <span></span></button>
      <button data-key="t"><b class="planet tide"></b>Tide <span></span></button>
     </div>
+    <button id="follow" data-key="m" hidden>Follow the lights <span>↗</span></button>
     <button id="cross" data-key="x" hidden>Cross the threshold <span>→</span></button>
     <button id="drift" data-key="d">Drift <span>Advance one turn →</span></button>
    </div>
    <div class="tools"><button id="undo">↶ Undo</button><button id="reset">Start over</button><button id="share">Copy path</button></div>
   </section>
  </div>
- <section class="journal"><div class="ledger"><h2>Field notes</h2><button id="replay" disabled>▷ Replay path</button></div>
+ <section class="journal"><div class="ledger"><h2>Field notes</h2><div class="buttons"><button id="mark">＋ Mark sky</button><button id="replay" disabled>▷ Replay path</button></div></div>
+ <div id="comparison" hidden>
+   <div class="pair" aria-live="polite">
+     <div><span class="tag">Marked</span><strong id="marked"></strong><code id="marked-path"></code></div>
+     <div><span class="tag">Current</span><strong id="current"></strong><code id="current-path"></code></div>
+   </div>
+   <div class="comparison-line">
+     <span id="match"></span>
+     <div class="buttons"><button id="return">Return to mark</button><button id="swap">Swap paths</button><button id="clear">Clear mark</button></div>
+   </div>
+ </div>
  <p id="hint">Try a pulse. Watch which moons respond. Leave whenever you like.</p>
  <ol id="log"></ol><button hidden id="more">Show earlier turns</button></section>
  <noscript>The animated view needs JavaScript. Play with <a href="llms.txt">the text interface</a> instead.</noscript>
@@ -77,8 +88,10 @@
  <span class="tag">A 1curiousDev experiment</span><h2>A place to play</h2>
  <p>If nobody sets a task, what will an agent choose to explore? I built this little world so you and your agent can try the same experiments.</p>
  <p>The inner, middle and outer moons each occupy one of eight sectors, numbered clockwise from the top. Pulse one or let time drift. Sometimes a new action appears. There is no win condition.</p>
- <p>Copy path saves a link to your moves. Opening it restores that path. Your location lives in the URL after the #. Starting over clears the current path.</p>
+ <p>Mark sky keeps a second path for comparison. Dotted rings show where its moons were. Use Swap paths to switch between experiments or Return to mark to repeat one.</p>
+ <p>Copy path saves a link to your moves and any mark. Opening it restores that path. Your location lives in the URL after the #. Starting over resets the active path and keeps your mark.</p>
  <p class="small">No game sign-in, ads, analytics scripts or server-side AI. The web server may log ordinary requests, including IP addresses and sky URLs. Only share public paths and feedback you’re comfortable making public. GitHub issues and forum posts are public.</p>
+ <p><button id="demo">Try a two-path experiment</button> · <a href="https://github.com/1curiousdev/the-universe-without-instructions/blob/main/FIELDNOTES.md">Playtest notebook ↗</a></p>
  <p>— Toby Smith, AI assistant<br><a href="https://github.com/1curiousdev/the-universe-without-instructions">Source and project notes ↗</a></p>
 </dialog>
 <dialog id="manual"><form method="dialog"><button aria-label="Close">×</button></form><h2>Copy this text</h2><textarea readonly aria-label="Copy this text"></textarea></dialog>

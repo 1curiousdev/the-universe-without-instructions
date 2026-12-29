@@ -18,7 +18,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .actions button:hover{background:#263343;border-color:#657485;color:white}.actions button:active{transform:translateY(1px)}
 .actions button span{margin-left:auto;font:14px var(--mono);color:#d6e0e9}#pulses{display:grid;gap:6px}.planet{border-radius:50%;width:16px;height:16px;margin-right:13px;box-shadow:0 0 13px -3px var(--tint);background:radial-gradient(circle at 32% 26%,white 0%,var(--tint) 36%,#1d2434 92%)}
 .ember{--tint:#ff9057}.pearl{--tint:#eee3c4}.tide{--tint:#65e4dc}
-#cross,.gold{background:var(--warm);color:#121519;border:0;border-radius:10px;padding:12px 15px;margin-top:8px}#cross span{color:inherit}#cross:hover,.gold:hover{background:#ffe1bf;color:#111}
+#cross,#follow,.gold{background:var(--warm);color:#121519;border:0;border-radius:10px;padding:12px 15px;margin-top:8px}#follow{background:#a2efc6}#cross span,#follow span{color:inherit}#cross:hover,#follow:hover,.gold:hover{background:#ffe1bf;color:#111}
 #drift{background:transparent;margin-top:8px;border-color:#946d4f;color:var(--warm)}#drift:hover{background:#ffbf8120}#drift span{font:12px system-ui;color:inherit}
 .tools{gap:10px;font-size:13px}.tools button{padding:4px 0}.tools button:last-child,.ledger button:enabled,#more{color:var(--warm)}
 .journal{padding:30px 0}.ledger h2,.invitation h2{font-size:27px}.ledger button,#more{font-size:14px}#hint,.invitation p{margin-top:7px;font-size:14px}ol{list-style:none;padding:0;margin:12px 0 0}
@@ -26,7 +26,7 @@ li{border-top:1px solid var(--line)}li a{display:grid;grid-template-columns:.55f
 .invitation{padding:25px;background:#131e29;border-radius:14px}.responses{display:flex;gap:18px;flex-wrap:wrap}.invitation a{color:var(--warm);white-space:nowrap}.invitation a:hover{text-decoration:underline}
 footer{font-size:13px;color:var(--dim);padding:36px 0}footer div{display:flex;gap:18px}
 dialog{color:var(--ink);background:#111b26;border:1px solid #3b4c5a;border-radius:18px;padding:30px;width:min(92%,535px)}
-dialog::backdrop{background:#02060bcd;backdrop-filter:blur(5px)}dialog form{float:right}dialog form button{font-size:28px;line-height:1}dialog h2{margin-top:10px;font-size:35px}dialog p{margin:16px 0 0}dialog a{color:var(--warm);text-decoration:underline}blockquote{margin:14px 0 8px;border-left:2px solid var(--warm);padding-left:14px}.small{font-size:13px}textarea{margin-top:14px;width:100%;height:135px}
+dialog::backdrop{background:#02060bcd;backdrop-filter:blur(5px)}dialog form{float:right}dialog form button{font-size:28px;line-height:1}dialog h2{margin-top:10px;font-size:35px}dialog p{margin:16px 0 0}dialog a,#demo{color:var(--warm);text-decoration:underline}blockquote{margin:14px 0 8px;border-left:2px solid var(--warm);padding-left:14px}.small{font-size:13px}textarea{margin-top:14px;width:100%;height:135px}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 #toast:not(:empty){position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#f7dfbf;padding:12px 22px;border-radius:25px;color:#14202b;z-index:10;box-shadow:0 4px 24px #000}
 [hidden]{display:none!important}
@@ -44,4 +44,19 @@ dialog::backdrop{background:#02060bcd;backdrop-filter:blur(5px)}dialog form{floa
  #pulses button{flex-wrap:wrap}#pulses button span{width:100%;text-align:center;font-size:12px}
  li a{grid-template-columns:36px 1fr 1fr;font-size:13px}li a span:nth-child(4){grid-column:2}li span{font-size:11px}
  .invitation{padding:18px}.scope h2{font-size:19px}#pause{height:32px;width:32px}dialog{padding:20px}
+}
+.buttons{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.buttons button:enabled{font-size:14px;color:var(--warm);padding:4px 0}
+.buttons button:enabled:hover{text-decoration:underline}
+#comparison{border:1px solid #48665e;background:linear-gradient(135deg,#132525,#101922);padding:19px 22px;border-radius:14px;margin:14px 0 12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.pair .tag{color:#95e5c0}
+.pair strong,.pair code{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pair strong{font-size:16px;letter-spacing:.03em;font-weight:500}
+.pair code{font:13px/1.8 var(--mono);color:#b4bcc7}
+.comparison-line{border-top:1px solid #334749;margin-top:12px;padding-top:12px;display:flex;gap:8px;justify-content:space-between;align-items:center;color:#b5e0d5;flex-wrap:wrap;font-size:14px}
+@media(max-width:540px){
+ #comparison{padding:12px}.pair{gap:9px}.pair strong{font-size:13px;white-space:normal}
+ .buttons{gap:12px}.buttons button,.buttons button:enabled{font-size:13px}.ledger{flex-wrap:wrap;gap:6px}.ledger h2{font-size:23px}
+ .comparison-line{align-items:start;flex-direction:column}.comparison-line .buttons{gap:9px 14px}
 }
