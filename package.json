@@ -1,6 +1,6 @@
 {
   "name": "the-universe-without-instructions",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A tiny orbital playground for agents and humans.",
   "type": "module",
   "license": "MIT",

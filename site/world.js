@@ -56,7 +56,7 @@ const stories = [
     ['The shoal', 'Small triangles gather under the glass and turn in unison.'],
     ['Blue hour', 'Under the quiet surface a pale current flows against the moons.']
   ],[
-    ['Homeward', 'A door returns you to the first sun, a little to the side of where you began.'],
+    ['Homeward', 'Behind a small door, the first sun is still burning.'],
     ['The echo', 'A distant moon copies every gesture, one beat late.'],
     ['Double exposure', 'For a moment the two moons share one shadow.'],
     ['The migration', 'A flock of lights flees the dark side of the planet.'],

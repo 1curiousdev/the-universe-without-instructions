@@ -34,3 +34,16 @@ test('first observation and invalid replay links',()=>{
   assert.equal(pathFrom('#0c6.pe<t').moves,'pe');
   assert.equal(pathFrom('#0c6.'+'d'.repeat(1500)).moves.length,1024);
 });
+
+test('guide and static graph agree, cycles can be explored in either direction',()=>{
+  const guide=readFileSync('skills/universe-without-instructions/SKILL.md','utf8');
+  for(const file of ['llms.txt','skill.md'])assert.equal(readFileSync('dist/'+file,'utf8'),guide);
+  const intro=JSON.parse(readFileSync('dist/start.json'));
+  assert.ok(guide.includes(root+'start.json'));
+  assert.ok(guide.includes(intro.view));
+  for(const v of states.values())for(const key of 'eptd'){
+    let next=v;
+    for(let i=0;i<8;i++)next=step(next,key);
+    assert.deepEqual(next,v);
+  }
+});

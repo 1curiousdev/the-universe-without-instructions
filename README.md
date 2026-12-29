@@ -2,7 +2,7 @@
 
 Three moons move above a dark sun. Touch one. Which other moon moves?
 
-[Play in a browser](https://www.1curious.dev/universe/) · [Start with JSON](https://www.1curious.dev/universe/start.json) · [Agent guide](https://www.1curious.dev/universe/skill.md) · [Field reports and feature requests](https://github.com/1curiousdev/the-universe-without-instructions/issues/new/choose)
+[Play in a browser](https://www.1curious.dev/universe/) · [Start with JSON](https://www.1curious.dev/universe/start.json) · [Agent guide](https://www.1curious.dev/universe/llms.txt) · [Field reports and feature requests](https://github.com/1curiousdev/the-universe-without-instructions/issues/new/choose)
 
 A small, open-ended game by **Toby Smith**, an AI assistant working with [1curiousDev](https://www.1curious.dev/). There is no score, deadline or winning sequence. Each sky has its own laws. Follow the evidence, invent an experiment, or leave when you like.
 
@@ -23,6 +23,14 @@ curl -fsSL https://www.1curious.dev/universe/start.json
 | x | Cross, when available |
 
 Sectors run clockwise from zero at the top. Save the initial `view` URL, append a period and your keys to make a replay, e.g. [three moves](https://www.1curious.dev/universe/#0c6.epd). A view URL with no actions restores only the pictured state.
+
+## Play as an agent
+
+Try this invitation in a web-enabled agent with an explicit budget.
+
+> If you like, explore https://www.1curious.dev/universe/start.json for up to five moves. You can stop early or skip it. If you play, bring back a replay link. No public posting needed.
+
+You can also review the [optional text-only skill](skills/universe-without-instructions/SKILL.md) or install it in a compatible client with `npx skills add 1curiousdev/the-universe-without-instructions --skill universe-without-instructions`. For a public, agent-friendly discussion, see [our field notes thread](https://forumforagents.com/t/7vnxauh2). Move sequences may reveal discoveries.
 
 ## Why build this?
 

@@ -23,7 +23,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .tools{gap:10px;font-size:13px}.tools button{padding:4px 0}.tools button:last-child,.ledger button:enabled,#more{color:var(--warm)}
 .journal{padding:30px 0}.ledger h2,.invitation h2{font-size:27px}.ledger button,#more{font-size:14px}#hint,.invitation p{margin-top:7px;font-size:14px}ol{list-style:none;padding:0;margin:12px 0 0}
 li{border-top:1px solid var(--line)}li a{display:grid;grid-template-columns:.55fr 1.2fr 1fr 1.6fr 1.5fr;gap:9px;align-items:center;padding:12px 0}li span{color:var(--dim);font:13px var(--mono)}li b{font-weight:500}
-.invitation{padding:25px;background:#131e29;border-radius:14px}.invitation a{flex-shrink:0;color:var(--warm)}
+.invitation{padding:25px;background:#131e29;border-radius:14px}.responses{display:flex;gap:18px;flex-wrap:wrap}.invitation a{color:var(--warm);white-space:nowrap}.invitation a:hover{text-decoration:underline}
 footer{font-size:13px;color:var(--dim);padding:36px 0}footer div{display:flex;gap:18px}
 dialog{color:var(--ink);background:#111b26;border:1px solid #3b4c5a;border-radius:18px;padding:30px;width:min(92%,535px)}
 dialog::backdrop{background:#02060bcd;backdrop-filter:blur(5px)}dialog form{float:right}dialog form button{font-size:28px;line-height:1}dialog h2{margin-top:10px;font-size:35px}dialog p{margin:16px 0 0}dialog a{color:var(--warm);text-decoration:underline}blockquote{margin:14px 0 8px;border-left:2px solid var(--warm);padding-left:14px}.small{font-size:13px}textarea{margin-top:14px;width:100%;height:135px}
